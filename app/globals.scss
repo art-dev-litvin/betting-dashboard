@@ -1,0 +1,462 @@
+$color-bg: #f4f6f9;
+$color-text: #222;
+$color-success: #28a745;
+$color-primary: #4a4e69;
+$color-primary-dark: #005bb5;
+$color-white: #fff;
+$color-card-bg: #fff;
+$color-btn-bg: #f0f0f0;
+$color-btn-hover-bg: #0070f3;
+$color-btn-hover-text: #fff;
+$color-header-bg: #0070f3;
+$color-header-text: #fff;
+$color-betslip-btn-bg: #fff;
+$color-betslip-btn-text: #0070f3;
+$color-betslip-btn-hover-bg: #eee;
+$color-modal-overlay: rgba(0, 0, 0, 0.6);
+$color-modal-bg: #fff;
+$color-modal-submit-bg: #0070f3;
+$color-modal-submit-text: #fff;
+
+body {
+  margin: 0;
+  font-family: Poppins, sans-serif;
+  background: $color-bg;
+  color: $color-text;
+}
+
+.landing {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+
+  .hero {
+    max-width: 600px;
+    padding: 2rem;
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+
+      @media (max-width: 767px) {
+        font-size: 1.8rem;
+      }
+      @media (max-width: 500px) {
+        font-size: 1.4rem;
+      }
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+
+      @media (max-width: 767px) {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+      }
+    }
+
+    .btn {
+      padding: 0.8rem 1.5rem;
+      font-size: 1rem;
+      color: $color-btn-hover-text;
+      display: inline-flex;
+      align-items: center;
+      position: relative;
+      background: $color-primary;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: 0.3s;
+
+      &:hover {
+        background: $color-primary-dark;
+      }
+    }
+  }
+}
+
+.matches {
+  padding: 2rem;
+
+  h1 {
+    margin-bottom: 2rem;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .matches-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+
+    @media (max-width: 1440px) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 1100px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    @media (max-width: 767px) {
+      grid-template-columns: repeat(1, 1fr);
+    }
+  }
+
+  .match-card {
+    background: $color-card-bg;
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+
+    .match-card-date {
+      color: #495057;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .teams {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 1rem 0;
+
+      .teams-vs {
+        display: flex;
+        max-width: 50px;
+        justify-content: center;
+        font-weight: 600;
+      }
+
+      .team-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+      }
+
+      .match-card-team-avatar {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 50px;
+      }
+    }
+
+    .odds {
+      display: flex;
+      gap: 1rem;
+
+      button {
+        font-family: Poppins, sans-serif;
+        flex: 1;
+        padding: 0.5rem;
+        background: $color-btn-bg;
+        border: none;
+        border-radius: 6px;
+        transition: 0.3s;
+        font-weight: 500;
+
+        &:disabled {
+          cursor: not-allowed;
+        }
+        &:not(:disabled) {
+          cursor: pointer;
+
+          &:hover {
+            background: $color-btn-hover-bg;
+            color: $color-btn-hover-text;
+          }
+        }
+
+        &.selected {
+          background: #004e98;
+          color: #fff;
+        }
+      }
+    }
+  }
+}
+
+.header {
+  z-index: 100;
+  position: sticky;
+  top: 0;
+  background: $color-header-bg;
+  color: $color-header-text;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    @media (max-width: 600px) {
+      &__text {
+        display: none;
+      }
+    }
+  }
+
+  .betslip-btn {
+    background: $color-betslip-btn-bg;
+    color: $color-betslip-btn-text;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-weight: 600;
+
+    &:hover {
+      background: $color-betslip-btn-hover-bg;
+    }
+  }
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1000;
+  background: $color-modal-overlay;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  background: $color-modal-bg;
+  border-radius: 10px;
+  padding: 0 10px 20px;
+  width: 500px;
+  height: 400px;
+  max-width: 90%;
+  z-index: 1010;
+  position: relative;
+
+  h2 {
+    margin: 20px 0 0;
+    text-align: center;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    &__button {
+      display: flex;
+      background: none;
+      border: none;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+    }
+  }
+
+  .bets {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 20px;
+    overflow: auto;
+    height: 330px;
+
+    .no-bets {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 300px;
+      text-align: center;
+      border-radius: 10px;
+      margin: auto;
+    }
+    .no-bets__icon {
+      color: #d0d3db;
+    }
+    .no-bets__title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $color-primary;
+      margin-bottom: 0.5rem;
+    }
+    .no-bets__desc {
+      font-size: 1rem;
+      color: #666;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  .bet-card {
+    background: $color-card-bg;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    position: relative;
+  }
+
+  .bet-info {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .bet-match-datetime {
+    font-size: 0.95rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+    text-align: center;
+  }
+
+  .bet-teams {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .bet-team {
+    display: flex;
+    max-width: 120px;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .bet-team-img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: #f4f6f9;
+    border: 1px solid #eee;
+  }
+
+  .bet-team-name {
+    font-size: 0.8rem;
+    color: #444;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .bet-vs {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $color-primary;
+  }
+
+  .bet-potential-win {
+    font-size: 1.05rem;
+    color: $color-primary;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .bet-stake-for {
+    font-size: 1rem;
+    color: #444;
+    text-align: center;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .bet-stakeOn {
+    font-weight: 700;
+    color: $color-primary;
+  }
+  .bet-odd {
+    font-weight: 700;
+    color: $color-primary;
+  }
+}
+
+.stake-info-wrapper {
+  display: flex;
+  justify-content: space-between;
+  max-width: 320px;
+  margin: 0 auto 0;
+  gap: 8px;
+  align-items: center;
+}
+.bet-card-action {
+  position: absolute;
+  top: 10px;
+  right: 50px;
+
+  @media (max-width: 767px) {
+    top: 15px;
+    right: 20px;
+  }
+}
+.bet-remove-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #888;
+  transition: color 0.2s;
+  padding: 2px;
+  &:hover {
+    color: #e00;
+  }
+}
+.bet-card-checked-icon {
+  color: $color-success;
+}
+
+.stake-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.stake-input {
+  max-width: 70px;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+  margin-left: 0.5rem;
+}
+
+.potential-win {
+  font-size: 0.95rem;
+  color: $color-primary;
+  margin: 0;
+}
+
+.single-submit {
+  background: $color-modal-submit-bg;
+  color: $color-modal-submit-text;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  align-self: flex-end;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+  font-size: 0.95rem;
+
+  &:disabled {
+    opacity: 0.5;
+  }
+
+  &:not(:disabled) {
+    cursor: pointer;
+
+    &:hover {
+      background: $color-primary-dark;
+    }
+  }
+}
