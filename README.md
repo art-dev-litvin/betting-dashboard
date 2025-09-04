@@ -1,36 +1,79 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Betting Dashboard
 
-## Getting Started
+A modern web dashboard for football match betting, built with Next.js, React, and TypeScript.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Football Match List**: Browse upcoming football matches.
+- **Bet Placement**: Select matches and place bets via a modal bet slip.
+- **Bet Management**: Add, update, and remove bets using context.
+- **API Integration**: Fetches football data and submits bets via custom API endpoints.
+- **Error Handling**: Graceful error messages for failed data fetches.
+- **Responsive UI**: Built with modular React components and SCSS.
+
+## Project Structure
+
+```
+app/
+  ├── api/                # API routes (football-data, submit-bet)
+  ├── matches/            # Match list page
+  ├── layout.tsx          # App layout
+  ├── globals.scss        # Global styles
+components/
+  ├── BetCard.tsx         # Bet display
+  ├── BetSlipModal.tsx    # Modal for placing bets
+  ├── Header.tsx          # App header
+  ├── MatchCard.tsx       # Match display
+  ├── MatchCardActions.tsx# Match actions
+  ├── NoBets.tsx          # Empty state
+context/
+  └── BetContext.tsx      # React context for bet state
+services/
+  ├── fetchFootballData.ts# Fetches football data from API
+  └── submitBet.ts        # Submits bets to API
+types/
+  ├── Bet.ts              # Bet types
+  └── FootballData.ts     # Football data types
+public/
+  └── mock/               # Mock data for development
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Technologies
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Next.js** (App Router)
+- **React** (with Context API)
+- **TypeScript**
+- **SCSS**
+- **ESLint** (with custom config)
+- **Jest/Testing Library** (if tests are present)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup & Usage
 
-## Learn More
+1. **Install dependencies**:
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+2. **Run the development server**:
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+3. **Open in browser**:
+   Visit [http://localhost:3000](http://localhost:3000)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## API Endpoints
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/api/football-data` - Returns football match data.
+- `/api/submit-bet` - Accepts bet submissions.
+
+## Approach
+
+- Modular, maintainable code using React components and context.
+- API routes for data fetching and bet submission.
+- Error handling for robust user experience.
+- TypeScript for type safety across the app.
+
+---
