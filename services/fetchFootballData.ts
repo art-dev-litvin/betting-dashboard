@@ -1,7 +1,7 @@
 import { FootballData } from "@/types/FootballData";
 
 export async function fetchFootballData(): Promise<FootballData> {
-  const baseUrl = "http://localhost:3000";
+  const baseUrl = process.env.NEXT_PUBLIC_BASE_URL!;
   const res = await fetch(`${baseUrl}/api/football-data`, {
     next: { revalidate: 60 },
   });
